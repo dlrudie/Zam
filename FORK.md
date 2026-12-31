@@ -45,7 +45,7 @@ when `master` is pushed.
 | Branch                   | Subject                                            | Depends on | PR         |
 | ------------------------ | -------------------------------------------------- | ---------- | ---------- |
 | `pr/custom-repo-host`    | feat(plugins): repos on a Forgejo or Gitea server  |            | not opened |
-| `pr/edge-keyboard-focus` | fix(edge): keep a focused field above the keyboard |            | not opened |
+| `pr/edge-keyboard-focus` | fix(edge): keep a focused field above the keyboard | #114       | open       |
 
 Each open one gets a row here (branch, subject, what it depends on, its number on `az4521/Zam`) and
 its description (what, why, how it was tested) in `fork/prs/<branch name without pr/>.md`, posted
