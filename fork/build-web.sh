@@ -22,13 +22,29 @@ if [ -f "$STAMP" ] && [ -d ios/App/App/public ] &&
     exit 0
 fi
 
-# Dependencies changed (a pull from upstream): install them, and let
-# Capacitor update the native plugin list too.
+# Install dependencies only when they really changed. Every upstream release
+# rewrites package-lock.json for its version number alone, so compare a
+# fingerprint of the lock file without the app's own version.
+# Xcode loads the Capacitor plugins straight from node_modules, so never
+# delete that folder under it (npm ci would): npm install changes only the
+# packages that differ, and leaves package.json and the lock file as they are.
+DEPS_STAMP=build/.xcode-deps-stamp
+DEPS=$(node -e '
+    const lock = JSON.parse(require("fs").readFileSync("package-lock.json", "utf8"));
+    delete lock.version;
+    if (lock.packages && lock.packages[""]) delete lock.packages[""].version;
+    process.stdout.write(require("crypto").createHash("sha256").update(JSON.stringify(lock)).digest("hex"));
+')
 SYNC=copy
-if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
-    npm ci
+if [ ! -d node_modules ]; then
+    npm ci --no-audit --no-fund
+    SYNC=sync
+elif [ "$DEPS" != "$(cat "$DEPS_STAMP" 2>/dev/null)" ]; then
+    npm install --no-save --no-audit --no-fund
     SYNC=sync
 fi
+mkdir -p build
+printf '%s\n' "$DEPS" >"$DEPS_STAMP"
 
 npm run build
 npx cap "$SYNC" ios
@@ -37,5 +53,5 @@ npx cap "$SYNC" ios
 rm -f ios/App/App/public/shell-hash.json
 touch "$STAMP"
 if [ "$SYNC" = sync ]; then
-    echo "warning: Capacitor plugins were updated. If the build fails, build again."
+    echo "warning: Dependencies were updated. If the build fails, use File > Packages > Reset Package Caches, then build again."
 fi
