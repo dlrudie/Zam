@@ -28,7 +28,9 @@ fi
 # Xcode loads the Capacitor plugins straight from node_modules, so never
 # delete that folder under it (npm ci would): npm install changes only the
 # packages that differ, and leaves package.json and the lock file as they are.
-DEPS_STAMP=build/.xcode-deps-stamp
+# The fingerprint is kept inside node_modules (npm run build empties build/),
+# so it goes away whenever node_modules does.
+DEPS_STAMP=node_modules/.xcode-deps-stamp
 DEPS=$(node -e '
     const lock = JSON.parse(require("fs").readFileSync("package-lock.json", "utf8"));
     delete lock.version;
@@ -43,7 +45,6 @@ elif [ "$DEPS" != "$(cat "$DEPS_STAMP" 2>/dev/null)" ]; then
     npm install --no-save --no-audit --no-fund
     SYNC=sync
 fi
-mkdir -p build
 printf '%s\n' "$DEPS" >"$DEPS_STAMP"
 
 npm run build
