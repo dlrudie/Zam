@@ -7,6 +7,7 @@
 // sync lands. See stores/customizationSync.svelte for the transport.
 import { t } from "$lib/i18n";
 import { setCaptureProtection } from "$lib/desktopCapture";
+import { onIosDevice } from "$lib/utils/mobileNative";
 import { MIN_SOUND_INTERVAL_MS } from "$lib/utils/soundboard";
 import {
     parseReceiptOverrides,
@@ -670,6 +671,10 @@ export const settingsState = $state({
      *  only posts the event (see media.ts startPreUpload). Files removed before
      *  sending still count toward the server's upload limit. Default ON. Local-only. */
     preUploadAttachments: readBool("preUploadAttachments", true),
+    // Debug: full-size photos are decoded one at a time for their small copies
+    // (utils/tileImage). On by default where the system kills a page that uses
+    // too much memory.
+    lowMemoryDecoding: readBool("lowMemoryDecoding", onIosDevice()),
     /** Debug: room links from the # autocomplete use matrix: URIs instead of
      *  matrix.to links. */
     matrixUriRoomLinks: readBool("matrixUriRoomLinks", false),
@@ -905,6 +910,12 @@ export const settingsState = $state({
     hideEmptyHome: readAccountBool(
         "hideEmptyHome",
         appearance.hideEmptyHome ?? false,
+    ),
+    /** Home lists every chat, and a # button the rooms in no space
+     *  (Appearance); per account. */
+    homeShowsAllRooms: readAccountBool(
+        "homeShowsAllRooms",
+        appearance.homeShowsAllRooms ?? false,
     ),
     /** Muted rooms show no unread dot (Appearance); per account. */
     hideMutedUnread: readAccountBool("hideMutedUnread", false),
@@ -1604,10 +1615,14 @@ export function reloadAccountSettings(): void {
         "splitHomeDms",
         appearance.splitHomeDms ?? false,
     );
-    settingsState.hideEmptyHome = readAccountBool(
+    ((settingsState.hideEmptyHome = readAccountBool(
         "hideEmptyHome",
         appearance.hideEmptyHome ?? false,
-    );
+    )),
+        (settingsState.homeShowsAllRooms = readAccountBool(
+            "homeShowsAllRooms",
+            appearance.homeShowsAllRooms ?? false,
+        )));
     settingsState.hideMutedUnread = readAccountBool("hideMutedUnread", false);
     settingsState.spaceClickOverview = readAccountBool(
         "spaceClickOverview",
@@ -1998,6 +2013,11 @@ export function setMatrixUriRoomLinks(value: boolean): void {
     writeBool("matrixUriRoomLinks", value);
 }
 
+export function setLowMemoryDecoding(value: boolean): void {
+    settingsState.lowMemoryDecoding = value;
+    writeBool("lowMemoryDecoding", value);
+}
+
 export function setPreUploadAttachments(value: boolean): void {
     settingsState.preUploadAttachments = value;
     writeBool("preUploadAttachments", value);
@@ -2329,6 +2349,11 @@ export function setRoomSortOrder(
     else next[view][scope] = order;
     settingsState.roomSortOrders = next;
     writeAccountString("roomSortOrders", JSON.stringify(next));
+}
+
+export function setHomeShowsAllRooms(value: boolean): void {
+    settingsState.homeShowsAllRooms = value;
+    writeAccountBool("homeShowsAllRooms", value);
 }
 
 export function setSplitHomeDms(value: boolean): void {

@@ -24,7 +24,7 @@ when `master` is pushed.
 ## Fork-only files (on `master` and `branding`, never in a `pr/*` branch)
 
 - `FORK.md` (this file), the `@FORK.md` line in `CLAUDE.md`.
-- `fork/`: `build-web.sh`, `prs/` (pull request descriptions).
+- `fork/`: `build-web.sh`, and `prs/` (descriptions of open pull requests) when there are any.
 - The "Build web app" Run Script phase in the App target (`project.pbxproj`), which runs
   `fork/build-web.sh` before every build: `npm run build` (Vite reads `.env.local`), then
   `npx cap copy ios` (`cap sync` after dependency changes). It skips the work when nothing it reads
@@ -42,50 +42,21 @@ when `master` is pushed.
 
 ## Pull requests
 
-| Branch                      | Subject                                                                | Depends on    | PR   |
-| --------------------------- | ---------------------------------------------------------------------- | ------------- | ---- |
-| `pr/ios-scene-lifecycle`    | fix(ios): adopt the UIScene life cycle                                 |               | #103 |
-| `pr/transform-slides`       | perf(ui): slide toggle knobs and the call window with transforms       |               | #104 |
-| `pr/default-homeserver-env` | feat(config): build-time default homeserver for the apps               |               | #105 |
-| `pr/low-power-motion`       | feat(ios): treat Low Power Mode as reduced motion                      |               | #106 |
-| `pr/full-frame-rate`        | feat(ios): allow frame rates above 60 Hz on ProMotion iPhones          |               | #107 |
-| `pr/ios-local-signing`      | build(ios): sign with your own team from an uncommitted Local.xcconfig |               | #108 |
-| `pr/ios-edge-to-edge`       | feat(ios): lay out around the clock and camera on iOS 27.1             |               | #109 |
-| `pr/ios-edge-settings`      | feat(ios): keep settings pages clear of the clock and camera           | edge-to-edge  | #110 |
-| `pr/ios-apns`               | feat(ios): Apple push for builds signed with your own team             | local-signing | #111 |
-| `pr/ios-push-decrypt`       | feat(ios): decrypt encrypted messages for Apple push notifications     | apns          | #112 |
+None open. Each open one gets a row here (branch, subject, what it depends on, its number on
+`az4521/Zam`) and its description (what, why, how it was tested) in
+`fork/prs/<branch name without pr/>.md`, posted from below the `Branch:` line.
 
-Each one's description (what, why, how it was tested) is in `fork/prs/<branch name without pr/>.md`,
-and the PR column is its number on `az4521/Zam`. A dependent branch is based on the branch it
-depends on, so its pull request shows both commits until the first is merged; say so in the
-description. Every pair of `pr/*` branches merges without
+A dependent branch is based on the branch it depends on, so its pull request shows both commits
+until the first is merged; say so in the description. Every pair of `pr/*` branches merges without
 conflicts (`git merge-tree --write-tree` on each pair): keep it that way, so upstream can take them in
 any order. In shared files, add new text at a different place from the other branches rather than
 editing the same line.
 
-Why each change exists, in short:
-
-- **Scene life cycle**: apps built with the iOS 27 SDK must use scenes or they fail to launch.
-- **Transforms**: inset and left/top animations lay the page out every frame; transforms run on the
-  compositor at the display's full rate.
-- **Default homeserver**: the apps never read `config.json`, so a build for your own server had no
-  way to pre-fill sign-in.
-- **Low Power Mode**: iOS cuts its own animations then; the page now does too.
-- **Frame rate**: without `CADisableMinimumFrameDurationOnPhone` iPhone apps are held to 60 Hz. Only
-  Apple's public key is used: no private WebKit switches, so nothing an App Store review would reject.
-- **Local signing**: bundle ids, App Group and entitlements come from `ios/Zam.xcconfig`, overridden
-  by a git-ignored `ios/Local.xcconfig`. The per-target entitlements keep the literal group because
-  upstream's `ios.yml` signs the sideloaded IPA with them as they are; `ios/App/Signed/` holds the
-  `$(ZAM_APP_GROUP)` versions for signed builds.
-- **Edge to edge**: iOS 27.1's `reservedRegions(kind: .occlusion)` gives the exact areas under the
-  clock and camera, so only what would be covered moves. Switched on at runtime by the native side
-  (`window.__zamEdge`), so older iOS and every other platform are untouched.
-- **Settings clearance**: settings pages hold every kind of content, so their full-width lines move
-  aside individually, without changing the page height while it scrolls.
-- **Apple push**: unsigned (sideloaded) builds cannot get APNs, so the app registers first and only
-  uses APNs when iOS gives out a token; otherwise Bark/ntfy/PWA as before. Nothing to switch on or off.
-- **Push decryption**: the notification extension cannot open the page's crypto store, so the page
-  hands it the message keys (read only, kept encrypted in the App Group).
+Merged so far: #103 to #112 (2026-12-31, released in 1.70.13): scene life cycle, transforms, default
+homeserver, Low Power Mode, frame rate, local signing, edge to edge, settings clearance, Apple push
+and push decryption. Upstream builds its releases with Xcode 26, so it put the edge-to-edge code
+behind `#if compiler(>=6.4)`: only builds made with Xcode 27.1 or later (the owner's) lay out around
+the clock and camera.
 
 ## Making a change
 
