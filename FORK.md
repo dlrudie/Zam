@@ -42,9 +42,13 @@ when `master` is pushed.
 
 ## Pull requests
 
-None open. Each open one gets a row here (branch, subject, what it depends on, its number on
-`az4521/Zam`) and its description (what, why, how it was tested) in
-`fork/prs/<branch name without pr/>.md`, posted from below the `Branch:` line.
+| Branch                | Subject                                           | Depends on | PR         |
+| --------------------- | ------------------------------------------------- | ---------- | ---------- |
+| `pr/custom-repo-host` | feat(plugins): repos on a Forgejo or Gitea server |            | not opened |
+
+Each open one gets a row here (branch, subject, what it depends on, its number on `az4521/Zam`) and
+its description (what, why, how it was tested) in `fork/prs/<branch name without pr/>.md`, posted
+from below the `Branch:` line.
 
 A dependent branch is based on the branch it depends on, so its pull request shows both commits
 until the first is merged; say so in the description. Every pair of `pr/*` branches merges without
@@ -61,7 +65,8 @@ the clock and camera.
 ## Making a change
 
 1. Decide whether it is for upstream (a `pr/*` branch) or fork-only (a commit on `master`).
-2. For upstream: `git switch -c pr/<name> upstream/master` (after `git fetch upstream`), make the
+2. For upstream: `git switch --no-track -c pr/<name> upstream/master` (after `git fetch upstream`;
+   without `--no-track` Git writes `.git/config`, which the sandbox refuses halfway through the switch), make the
    change, follow `AGENTS.md` and `docs/architecture/development.md` (conventional subject, prose body
    saying why, no version bump or CHANGELOG, docs in `docs/architecture/` in the same commit, every
    locale for new strings, no em dash in user-facing text), then add `fork/prs/<name>.md` on `master`.
