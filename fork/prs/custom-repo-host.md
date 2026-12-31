@@ -33,6 +33,10 @@ Forgejo or Gitea server (themes, in my case) has no way to share it with other Z
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`), with new tests for parsing, URLs, keys, add-repo
   validation and the branch lookup.
+- Tested on a real iPhone against a Forgejo server: adding the repo, the error before CORS was
+  enabled, then browsing and installing themes from it.
+- On iPhones with edge-to-edge layout the repo field can sit under the keyboard; that is a separate
+  fix, `fix(edge): keep a focused field above the keyboard`.
 
 ## About this pull request
 
