@@ -1,4 +1,12 @@
 <script lang="ts">
+    // The fork's branding branch brings its own mark (FORK.md).
+    const homeLogo = Object.values(
+        import.meta.glob<string>("/src/lib/branding/home-logo.svg", {
+            query: "?raw",
+            import: "default",
+            eager: true,
+        }),
+    )[0]?.replace(/^[\s\S]*?(?=<svg)/, "");
     import MenuAttentionDot from "$lib/components/layout/MenuAttentionDot.svelte";
     import { untrack } from "svelte";
     import LoadingMessage from "$lib/components/ui/LoadingMessage.svelte";
@@ -167,18 +175,28 @@
                  content in the free space and keep the footer at the bottom. -->
             <div class="flex-1" aria-hidden="true"></div>
             <!-- Zam foreground mark, muted. Inline so it inherits currentColor. -->
-            <svg
-                class="w-24 h-24 sm:w-32 sm:h-32 text-zam-textMuted opacity-40 shrink-0"
-                viewBox="0 0 566.92913 566.92915"
-                fill="currentColor"
-                aria-hidden="true"
-                focusable="false"
-            >
-                <path
-                    fill-rule="evenodd"
-                    d="M 283.46456,60 C 126.91017,60 0,158.78512 0,280.6632 0,402.45054 126.72349,501.17672 283.11727,501.32356 v 0.006 h 0.34729 94.49007 188.97451 l -102.06,-51.12318 c 62.35818,-40.47611 102.06,-101.3911 102.06,-169.54284 0,-121.87812 -126.91019,-220.663242 -283.46458,-220.663242 z M 157.52015,186.06018 c 17.50204,0 31.68869,14.18668 31.68869,31.68869 0,17.50205 -14.18665,31.6887 -31.68869,31.6887 -17.50205,0 -31.68869,-14.18665 -31.68869,-31.6887 0,-17.50201 14.18664,-31.68869 31.68869,-31.68869 z m 252.0074,0 c 17.44424,0 31.57294,14.18665 31.57294,31.68869 0,17.50206 -14.1287,31.6887 -31.57294,31.6887 -17.44421,0 -31.57292,-14.18664 -31.57292,-31.6887 0,-17.50204 14.12871,-31.68869 31.57292,-31.68869 z M 189.21449,312.12035 H 377.949 c 8e-5,0.0389 0.006,0.0769 0.006,0.1158 0,34.6764 -42.25363,62.80137 -94.37431,62.80137 -52.12064,2e-5 -94.37149,-28.12497 -94.37149,-62.80137 0,-0.0389 0.006,-0.0769 0.006,-0.1158 z"
-                />
-            </svg>
+            {#if homeLogo}
+                <div
+                    class="w-24 h-24 sm:w-32 sm:h-32 text-zam-textMuted opacity-40 shrink-0 [&>svg]:w-full [&>svg]:h-full"
+                    aria-hidden="true"
+                >
+                    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+                    {@html homeLogo}
+                </div>
+            {:else}
+                <svg
+                    class="w-24 h-24 sm:w-32 sm:h-32 text-zam-textMuted opacity-40 shrink-0"
+                    viewBox="0 0 566.92913 566.92915"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path
+                        fill-rule="evenodd"
+                        d="M 283.46456,60 C 126.91017,60 0,158.78512 0,280.6632 0,402.45054 126.72349,501.17672 283.11727,501.32356 v 0.006 h 0.34729 94.49007 188.97451 l -102.06,-51.12318 c 62.35818,-40.47611 102.06,-101.3911 102.06,-169.54284 0,-121.87812 -126.91019,-220.663242 -283.46458,-220.663242 z M 157.52015,186.06018 c 17.50204,0 31.68869,14.18668 31.68869,31.68869 0,17.50205 -14.18665,31.6887 -31.68869,31.6887 -17.50205,0 -31.68869,-14.18665 -31.68869,-31.6887 0,-17.50201 14.18664,-31.68869 31.68869,-31.68869 z m 252.0074,0 c 17.44424,0 31.57294,14.18665 31.57294,31.68869 0,17.50206 -14.1287,31.6887 -31.57294,31.6887 -17.44421,0 -31.57292,-14.18664 -31.57292,-31.6887 0,-17.50204 14.12871,-31.68869 31.57292,-31.68869 z M 189.21449,312.12035 H 377.949 c 8e-5,0.0389 0.006,0.0769 0.006,0.1158 0,34.6764 -42.25363,62.80137 -94.37431,62.80137 -52.12064,2e-5 -94.37149,-28.12497 -94.37149,-62.80137 0,-0.0389 0.006,-0.0769 0.006,-0.1158 z"
+                    />
+                </svg>
+            {/if}
 
             <h1 class="text-3xl font-bold text-zam-textPrimary">{title}</h1>
 
