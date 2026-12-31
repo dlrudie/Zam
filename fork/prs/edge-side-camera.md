@@ -4,6 +4,9 @@ Branch: `pr/edge-side-camera`
 
 ## Why
 
+Depends on #114: this branch is built on it, so until #114 is merged its two commits show here too.
+Only the last commit, `fix(edge): a camera low on one side takes only the strip beside it`, is new.
+
 On a closed iPhone Duo held sideways with the camera in the bottom-right corner, every settings
 line and the header's buttons moved in from the right edge, all the way up the screen. With the
 camera in the top-left corner only the lines beside it moved, as intended.
