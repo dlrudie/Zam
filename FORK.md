@@ -42,22 +42,23 @@ when `master` is pushed.
 
 ## Pull requests
 
-| Branch                      | Subject                                                                | Depends on    |
-| --------------------------- | ---------------------------------------------------------------------- | ------------- |
-| `pr/ios-scene-lifecycle`    | fix(ios): adopt the UIScene life cycle                                 |               |
-| `pr/transform-slides`       | perf(ui): slide toggle knobs and the call window with transforms       |               |
-| `pr/default-homeserver-env` | feat(config): build-time default homeserver for the apps               |               |
-| `pr/low-power-motion`       | feat(ios): treat Low Power Mode as reduced motion                      |               |
-| `pr/full-frame-rate`        | feat(ios): allow frame rates above 60 Hz on ProMotion iPhones          |               |
-| `pr/ios-local-signing`      | build(ios): sign with your own team from an uncommitted Local.xcconfig |               |
-| `pr/ios-edge-to-edge`       | feat(ios): lay out around the clock and camera on iOS 27.1             |               |
-| `pr/ios-edge-settings`      | feat(ios): keep settings pages clear of the clock and camera           | edge-to-edge  |
-| `pr/ios-apns`               | feat(ios): Apple push for builds signed with your own team             | local-signing |
-| `pr/ios-push-decrypt`       | feat(ios): decrypt encrypted messages for Apple push notifications     | apns          |
+| Branch                      | Subject                                                                | Depends on    | PR   |
+| --------------------------- | ---------------------------------------------------------------------- | ------------- | ---- |
+| `pr/ios-scene-lifecycle`    | fix(ios): adopt the UIScene life cycle                                 |               | #103 |
+| `pr/transform-slides`       | perf(ui): slide toggle knobs and the call window with transforms       |               | #104 |
+| `pr/default-homeserver-env` | feat(config): build-time default homeserver for the apps               |               | #105 |
+| `pr/low-power-motion`       | feat(ios): treat Low Power Mode as reduced motion                      |               | #106 |
+| `pr/full-frame-rate`        | feat(ios): allow frame rates above 60 Hz on ProMotion iPhones          |               | #107 |
+| `pr/ios-local-signing`      | build(ios): sign with your own team from an uncommitted Local.xcconfig |               | #108 |
+| `pr/ios-edge-to-edge`       | feat(ios): lay out around the clock and camera on iOS 27.1             |               | #109 |
+| `pr/ios-edge-settings`      | feat(ios): keep settings pages clear of the clock and camera           | edge-to-edge  | #110 |
+| `pr/ios-apns`               | feat(ios): Apple push for builds signed with your own team             | local-signing | #111 |
+| `pr/ios-push-decrypt`       | feat(ios): decrypt encrypted messages for Apple push notifications     | apns          | #112 |
 
-Each one's description (what, why, how it was tested) is in `fork/prs/<branch name without pr/>.md`.
-A dependent branch is based on the branch it depends on, so its pull request shows both commits
-until the first is merged; say so in the description. Every pair of `pr/*` branches merges without
+Each one's description (what, why, how it was tested) is in `fork/prs/<branch name without pr/>.md`,
+and the PR column is its number on `az4521/Zam`. A dependent branch is based on the branch it
+depends on, so its pull request shows both commits until the first is merged; say so in the
+description. Every pair of `pr/*` branches merges without
 conflicts (`git merge-tree --write-tree` on each pair): keep it that way, so upstream can take them in
 any order. In shared files, add new text at a different place from the other branches rather than
 editing the same line.

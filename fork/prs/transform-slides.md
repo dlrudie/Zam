@@ -19,8 +19,7 @@ animating `left`/`top`. Both lay the page out on every frame, which is visible a
 
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`).
-- [ ] Toggles in Settings in both sizes, in English and in a right-to-left language.
-- [ ] Dragging the call window to each side, with and without Reduce Motion.
+- Tested on a real iPhone.
 
 ## About this pull request
 

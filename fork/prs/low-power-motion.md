@@ -22,8 +22,7 @@ running every transition at full cost.
   `NODE_OPTIONS=--no-experimental-webstorage`).
 - The iOS app compiles unsigned (`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`), as `ios.yml`
   builds it.
-- [ ] On an iPhone: turn Low Power Mode on and off from Control Center with Zam open; page
-      transitions and toggles stop and start animating without a reload.
+- Tested on a real iPhone.
 
 ## About this pull request
 

@@ -25,8 +25,7 @@ used the app-delegate window.
   `NODE_OPTIONS=--no-experimental-webstorage`).
 - The iOS app compiles unsigned (`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`), as `ios.yml`
   builds it.
-- [ ] On an iPhone: cold start, sign-in round trip through the browser, opening a `matrix.to` link,
-      tapping a notification while the app is closed, and "Mark as read" from a notification.
+- Tested on a real iPhone.
 
 ## About this pull request
 
