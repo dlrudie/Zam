@@ -29,8 +29,7 @@ project and the App Group in four entitlements files, then keeping those edits o
   `Local.xcconfig` every bundle id, entitlements path and group is exactly what it was before; with
   one, all of them follow it.
 - The unsigned build's Info.plist and the extensions' bundle ids are unchanged.
-- [ ] A build signed with a paid team on an iPhone: the share extension and the notification
-      extension read the session through the App Group.
+- Tested on a real iPhone.
 
 ## About this pull request
 

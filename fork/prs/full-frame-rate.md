@@ -18,8 +18,7 @@ display, so scrolling and compositor animations in the web view look rougher tha
 
 - The iOS app compiles unsigned (`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`), as `ios.yml`
   builds it.
-- [ ] On a ProMotion iPhone with Settings > Accessibility > Motion > Limit Frame Rate off: scrolling a
-      room and the page slides look smoother than without the key.
+- Tested on a real iPhone.
 
 ## About this pull request
 

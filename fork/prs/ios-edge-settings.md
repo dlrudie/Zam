@@ -2,7 +2,7 @@
 
 Branch: `pr/ios-edge-settings`
 
-**Depends on #<edge-to-edge PR>** ("lay out around the clock and camera"); until that is merged this
+**Depends on #109** ("lay out around the clock and camera"); until that is merged this
 pull request also shows its commit. Review only the second commit.
 
 ## Why
@@ -25,8 +25,7 @@ can simply be padded: a page holds switches, text, fields, lists and previews.
 
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`).
-- [ ] On iOS 27.1: open Settings and each page, scroll past the clock in portrait and landscape,
-      bounce at the top and bottom.
+- Tested on a real iPhone.
 
 ## About this pull request
 

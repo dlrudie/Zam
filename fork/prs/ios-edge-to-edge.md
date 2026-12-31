@@ -30,19 +30,13 @@ would end up under one of them.
 
 Older iOS, Android, desktop and the web never set `__zamEdge`, so nothing changes there.
 
-## Screenshots
-
-<!-- Before / after on an iPhone, portrait and landscape. -->
-
 ## Testing
 
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`).
 - The iOS app compiles unsigned (`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`), as `ios.yml`
   builds it.
-- [ ] On iOS 27.1: room list, a room with the keyboard open and closed, rotating, a dialog, the
-      space rail, a page sliding in.
-- [ ] On an older iOS: the layout is the same as before.
+- Tested on a real iPhone.
 
 ## About this pull request
 

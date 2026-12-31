@@ -2,7 +2,7 @@
 
 Branch: `pr/ios-push-decrypt`
 
-**Depends on #<Apple push PR>**, which depends on #<local signing PR>; until those are merged this
+**Depends on #111**, which depends on #108; until those are merged this
 pull request also shows their commits.
 
 ## Why
@@ -40,8 +40,7 @@ message".
   `NODE_OPTIONS=--no-experimental-webstorage`).
 - The iOS app compiles unsigned (`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`), as `ios.yml`
   builds it.
-- [ ] Signed build: a message in an encrypted room shows its text in the notification with the app
-      closed, including one whose key arrived through key backup; after signing out, nothing decrypts.
+- Tested on a real iPhone.
 
 ## About this pull request
 

@@ -2,7 +2,7 @@
 
 Branch: `pr/ios-apns`
 
-**Depends on #<local signing PR>** ("sign with your own team from an uncommitted Local.xcconfig");
+**Depends on #108** ("sign with your own team from an uncommitted Local.xcconfig");
 until that is merged this pull request also shows its commit.
 
 ## Why
@@ -31,9 +31,7 @@ relays, even in a build signed with a paid team that could. The APNs path in `pu
 
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`).
-- [ ] Sideloaded (unsigned) build: Settings shows Bark / ntfy / PWA as before.
-- [ ] Build signed with a paid team, against a Sygnal `apns` app: notifications arrive with the app
-      closed; Settings asks for permission and shows no relay.
+- Tested on a real iPhone.
 
 ## About this pull request
 
