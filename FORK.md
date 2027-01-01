@@ -42,11 +42,12 @@ when `master` is pushed.
 
 ## Pull requests
 
-| Branch                   | Subject                                                            | Depends on | PR   |
-| ------------------------ | ------------------------------------------------------------------ | ---------- | ---- |
-| `pr/custom-repo-host`    | feat(plugins): repos on a Forgejo or Gitea server                  | #115       | open |
-| `pr/edge-keyboard-focus` | fix(edge): keep a focused field above the keyboard                 | #114       | open |
-| `pr/edge-side-camera`    | fix(edge): a camera low on one side takes only the strip beside it | #116       | open |
+| Branch                   | Subject                                                            | Depends on | PR         |
+| ------------------------ | ------------------------------------------------------------------ | ---------- | ---------- |
+| `pr/custom-repo-host`    | feat(plugins): repos on a Forgejo or Gitea server                  | #115       | open       |
+| `pr/edge-keyboard-focus` | fix(edge): keep a focused field above the keyboard                 | #114       | open       |
+| `pr/edge-side-camera`    | fix(edge): a camera low on one side takes only the strip beside it | #116       | open       |
+| `pr/edge-theme-swatches` | fix(edge): keep a repo theme's swatches still as its row slides    |            | not opened |
 
 Each open one gets a row here (branch, subject, what it depends on, its number on `az4521/Zam`) and
 its description (what, why, how it was tested) in `fork/prs/<branch name without pr/>.md`, posted
