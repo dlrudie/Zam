@@ -42,16 +42,11 @@ when `master` is pushed.
 
 ## Pull requests
 
-| Branch                   | Subject                                                            | Depends on | PR   |
-| ------------------------ | ------------------------------------------------------------------ | ---------- | ---- |
-| `pr/custom-repo-host`    | feat(plugins): repos on a Forgejo or Gitea server                  | #115       | open |
-| `pr/edge-keyboard-focus` | fix(edge): keep a focused field above the keyboard                 | #114       | open |
-| `pr/edge-side-camera`    | fix(edge): a camera low on one side takes only the strip beside it | #116       | open |
-| `pr/edge-theme-swatches` | fix(edge): keep a repo theme's swatches still as its row slides    | #117       | open |
+None open.
 
-Each open one gets a row here (branch, subject, what it depends on, its number on `az4521/Zam`) and
-its description (what, why, how it was tested) in `fork/prs/<branch name without pr/>.md`, posted
-from below the `Branch:` line.
+Each open one gets a row in a table here with the columns Branch, Subject, Depends on (the PR it
+is built on, if any) and PR (its number on `az4521/Zam`), and its description (what, why, how it was
+tested) in `fork/prs/<branch name without pr/>.md`, posted from below the `Branch:` line.
 
 A dependent branch is based on the branch it depends on, so its pull request shows both commits
 until the first is merged; say so in the description. Every pair of `pr/*` branches merges without
@@ -61,9 +56,10 @@ editing the same line.
 
 Merged so far: #103 to #112 (2026-12-31, released in 1.70.13): scene life cycle, transforms, default
 homeserver, Low Power Mode, frame rate, local signing, edge to edge, settings clearance, Apple push
-and push decryption. Upstream builds its releases with Xcode 26, so it put the edge-to-edge code
-behind `#if compiler(>=6.4)`: only builds made with Xcode 27.1 or later (the owner's) lay out around
-the clock and camera.
+and push decryption. #114 to #117 (merged 2026-12-31, not yet in a release): keyboard focus in
+settings, repos on a Forgejo or Gitea server, a camera low on one side, theme swatches. Upstream
+builds its releases with Xcode 26, so it put the edge-to-edge code behind `#if compiler(>=6.4)`: only
+builds made with Xcode 27.1 or later (the owner's) lay out around the clock and camera.
 
 ## Making a change
 
