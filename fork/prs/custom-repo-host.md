@@ -21,6 +21,10 @@ Forgejo or Gitea server (themes, in my case) has no way to share it with other Z
 - Keys (`repoKey`) and saved refs (new `formatRepoRef`) start with `https://<host>/`, so the same
   owner/repo on two servers stays apart. GitHub keys and refs are exactly as before, so nothing
   saved needs migrating.
+- Theme presets installed from these repos keep their source: `sanitizeThemePresetSource` accepts
+  the `https://<host>/` keys, with the same host rule as adding a repo (`HOST_SOURCE`, shared from
+  `repo.ts`) and a length cap of its own for the host, so `owner/repo@branch` keeps its 200
+  characters.
 - The server must allow cross-origin requests (`[cors] ENABLED = true`), since the page fetches from
   it. When the index fetch fails without a status, the error names the server and CORS.
 - Plugins with native code (`zam.native`) are not offered from these repos: the native side
@@ -32,7 +36,8 @@ Forgejo or Gitea server (themes, in my case) has no way to share it with other Z
 
 - `npm run check`, `npm run lint` and `npx vitest run` pass (Node 26 with
   `NODE_OPTIONS=--no-experimental-webstorage`), with new tests for parsing, URLs, keys, add-repo
-  validation and the branch lookup.
+  validation and the branch lookup, and for Forgejo repo keys: they pass the preset source check
+  and read back to themselves through `normalizeRepoRef()` and `repoKey()`, as stored keys are.
 - Tested on a real iPhone against a Forgejo server: adding the repo, the error before CORS was
   enabled, then browsing and installing themes from it.
 - On iPhones with edge-to-edge layout the repo field can sit under the keyboard; that is fixed
@@ -40,7 +45,7 @@ Forgejo or Gitea server (themes, in my case) has no way to share it with other Z
 
 ## About this pull request
 
-Written with Claude Code (Claude Opus 5.5) and reviewed by me; the commit carries a
+Written with Claude Code (Claude Opus 5.5) and reviewed by me; the commits carry a
 `Co-Authored-By` trailer.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
